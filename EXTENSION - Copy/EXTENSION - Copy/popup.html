@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Website Blocker Settings</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      width: 300px;
+      padding: 10px;
+    }
+    label {
+      display: block;
+      margin-top: 10px;
+    }
+    input[type="text"], input[type="password"] {
+      width: 100%;
+      padding: 5px;
+      margin-top: 5px;
+      box-sizing: border-box;
+    }
+    button {
+      margin-top: 10px;
+      padding: 5px 10px;
+    }
+    ul {
+      list-style-type: none;
+      padding-left: 0;
+    }
+    li {
+      margin: 5px 0;
+    }
+    .remove-btn {
+      margin-left: 10px;
+      color: red;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <h3>Website Blocker Settings</h3>
+  <label for="password">Set Password:</label>
+  <input type="password" id="password" placeholder="Enter password" />
+  <button id="savePassword">Save Password</button>
+
+  <label for="blockedSite">Add Website to Block:</label>
+  <input type="text" id="blockedSite" placeholder="example.com" />
+  <button id="addSite">Add Site</button>
+
+  <h4>Blocked Websites:</h4>
+  <ul id="blockedSitesList"></ul>
+
+  <script src="popup.js"></script>
+  <button id="projectInfoBtn" style="margin-top: 20px;">Project Information</button>
+
+<script>
+  document.getElementById('projectInfoBtn').addEventListener('click', () => {
+  const url = chrome.runtime.getURL('project information.html');
+  window.open(url, '_blank');
+});
+
+</script>
+
+</body>
+</html>
